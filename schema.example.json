@@ -1,0 +1,116 @@
+{
+  "subjects": [
+    {
+      "id": "demo-physics",
+      "name": "示例物理",
+      "nameEn": "Demo Physics",
+      "description": "展示四种题型与双语知识卡片的数据结构示例。",
+      "accent": "#80b89e",
+      "icon": "⚛",
+      "chapters": [
+        {
+          "id": "motion",
+          "title": "质点运动学",
+          "titleEn": "Kinematics",
+          "summary": "用位移、速度和加速度描述物体运动。",
+          "summaryEn": "Describe motion using displacement, velocity and acceleration.",
+          "keyPoints": [
+            {
+              "id": "average-velocity",
+              "title": "平均速度",
+              "titleEn": "Average Velocity",
+              "formula": "v̄ = Δx / Δt",
+              "explanation": "平均速度是位移与发生这段位移所用时间之比，方向与位移方向相同。",
+              "explanationEn": "Average velocity is displacement divided by the elapsed time, in the direction of displacement.",
+              "mistake": "不要把平均速度与平均速率混淆：前者使用位移，后者使用路程。"
+            },
+            {
+              "id": "acceleration",
+              "title": "加速度",
+              "titleEn": "Acceleration",
+              "formula": "a = Δv / Δt",
+              "explanation": "加速度描述速度变化的快慢，是矢量。",
+              "explanationEn": "Acceleration is a vector describing how quickly velocity changes.",
+              "mistake": "加速度为负不一定表示减速，还要结合速度方向判断。"
+            }
+          ],
+          "questions": [
+            {
+              "id": "q-single",
+              "type": "single",
+              "question": "关于平均速度，下列说法正确的是哪一项？",
+              "questionEn": "Which statement about average velocity is correct?",
+              "options": [
+                { "id": "a", "text": "路程除以时间", "textEn": "Distance divided by time" },
+                { "id": "b", "text": "位移除以时间", "textEn": "Displacement divided by time" },
+                { "id": "c", "text": "速率除以时间", "textEn": "Speed divided by time" }
+              ],
+              "answer": ["b"],
+              "hint": "注意平均速度是矢量。",
+              "hintEn": "Remember that average velocity is a vector.",
+              "explanation": "平均速度定义为位移与所用时间之比。",
+              "explanationEn": "Average velocity is displacement divided by elapsed time.",
+              "difficulty": 1,
+              "tags": ["基本概念"],
+              "source": "示例数据"
+            },
+            {
+              "id": "q-multiple",
+              "type": "multiple",
+              "question": "下列哪些物理量是矢量？",
+              "questionEn": "Which of the following quantities are vectors?",
+              "options": [
+                { "id": "a", "text": "位移", "textEn": "Displacement" },
+                { "id": "b", "text": "速度", "textEn": "Velocity" },
+                { "id": "c", "text": "路程", "textEn": "Distance" },
+                { "id": "d", "text": "加速度", "textEn": "Acceleration" }
+              ],
+              "answer": ["a", "b", "d"],
+              "hint": "既有大小又有方向的量是矢量。",
+              "hintEn": "A vector has both magnitude and direction.",
+              "explanation": "位移、速度和加速度都是矢量；路程是标量。",
+              "explanationEn": "Displacement, velocity and acceleration are vectors; distance is a scalar.",
+              "difficulty": 1,
+              "tags": ["矢量", "多选"],
+              "source": "示例数据"
+            },
+            {
+              "id": "q-boolean",
+              "type": "boolean",
+              "question": "物体速度为零时，加速度一定为零。",
+              "questionEn": "If an object's velocity is zero, its acceleration must also be zero.",
+              "options": [
+                { "id": "true", "text": "正确", "textEn": "True" },
+                { "id": "false", "text": "错误", "textEn": "False" }
+              ],
+              "answer": ["false"],
+              "hint": "想想竖直上抛运动的最高点。",
+              "hintEn": "Consider the highest point of vertical projectile motion.",
+              "explanation": "速度为零只描述某一瞬时状态，不表示速度变化率为零。例如竖直上抛到最高点时速度为零，但加速度仍为重力加速度。",
+              "explanationEn": "Zero instantaneous velocity does not imply zero acceleration. At the top of vertical projectile motion, velocity is zero while gravitational acceleration remains.",
+              "difficulty": 2,
+              "tags": ["加速度"],
+              "source": "示例数据"
+            },
+            {
+              "id": "q-numeric",
+              "type": "numeric",
+              "question": "物体在 5 s 内沿直线发生 20 m 的位移，平均速度大小是多少？",
+              "questionEn": "An object undergoes a displacement of 20 m in 5 s along a straight line. What is its average speed magnitude?",
+              "answer": "4",
+              "tolerance": 0.01,
+              "unit": "m/s",
+              "hint": "使用 v̄ = Δx / Δt。",
+              "hintEn": "Use average velocity = displacement / time.",
+              "explanation": "v̄ = Δx / Δt = 20 / 5 = 4 m/s。允许 ±0.01 m/s 的数值误差。",
+              "explanationEn": "20 / 5 = 4 m/s. A tolerance of ±0.01 m/s is accepted.",
+              "difficulty": 1,
+              "tags": ["计算", "平均速度"],
+              "source": "示例数据"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

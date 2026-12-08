@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#eef9f4">
+  <meta name="description" content="巷陌无猫了的学习知识库——离线双语学习、刷题与错题管理。">
+  <title>巷陌无猫了的学习知识库</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div id="wallpaper" class="wallpaper" aria-hidden="true"></div>
+  <div id="wallpaper-shade" class="wallpaper-shade" aria-hidden="true"></div>
+
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10M9 20v-6h6v6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 5.5v14M8 7h8M8 11h6"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l3.5-.7L20 6.8 17.2 4 4.7 16.5z"/><path d="m13 20 7-7"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8a7 7 0 0 1 11.8-1L20 12M4 12l2.1 5a7 7 0 0 0 11.8-1"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5zM19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z"/></symbol>
+    <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.7 7-6.6 0-3-1.6-5.7-4.7-8.4.1 2-1 3.3-2.1 3.8.2-3.8-1.8-6.8-4.4-8.8.2 3.7-2.8 6.5-2.8 11.4C5 18 8 22 12 22z"/><path d="M9.5 17.5c0 1.5 1.1 2.5 2.5 2.5s2.5-1 2.5-2.5c0-1.2-.7-2.2-1.8-3.2 0 1-.5 1.4-1 1.6-.2-1.2-.8-2.1-1.5-2.8.1 1.5-.7 2.5-.7 4.4z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+    <symbol id="i-light" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M8.5 15.5A7 7 0 1 1 15.5 15.5c-.7.6-.5 1.5-.5 1.5H9s.2-.9-.5-1.5z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 15v6h16v-6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v13M7 11l5 5 5-5M4 19v2h16v-2"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-empty" viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9M8 5.2l8 4.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6zM14 2v5h5M9 12h6M9 16h6M9 8h2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  </svg>
+
+  <header class="mobile-header glass">
+    <button id="menu-button" class="icon-button" aria-label="打开导航" aria-expanded="false" aria-controls="sidebar"><svg><use href="#i-menu"/></svg></button>
+    <a href="#dashboard" class="mobile-brand" data-nav="dashboard"><span class="brand-mark">巷</span><strong>巷陌无猫了</strong></a>
+    <button class="icon-button" data-action="open-data" aria-label="导入或导出数据"><svg><use href="#i-upload"/></svg></button>
+  </header>
+  <div id="nav-scrim" class="nav-scrim" hidden></div>
+
+  <aside id="sidebar" class="sidebar glass" aria-label="主导航">
+    <div class="brand">
+      <span class="brand-mark">巷</span>
+      <div><strong>巷陌无猫了</strong><small>学习知识库</small></div>
+    </div>
+    <nav class="nav-list">
+      <button class="nav-item active" data-nav="dashboard" aria-current="page"><svg><use href="#i-home"/></svg><span>学习首页</span><i></i></button>
+      <button class="nav-item" data-nav="learn"><svg><use href="#i-book"/></svg><span>知识点学习</span><i></i></button>
+      <button class="nav-item" data-nav="materials"><svg><use href="#i-file-text"/></svg><span>复习资料</span><i></i></button>
+      <button class="nav-item" data-nav="practice"><svg><use href="#i-pen"/></svg><span>专注刷题</span><i></i></button>
+      <button class="nav-item" data-nav="review"><svg><use href="#i-refresh"/></svg><span>错题与收藏</span><b id="review-count" class="nav-badge" hidden>0</b><i></i></button>
+      <button class="nav-item" data-nav="settings"><svg><use href="#i-settings"/></svg><span>个性化设置</span><i></i></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="mini-quote"><svg><use href="#i-spark"/></svg><p>把每一个今天，<br>变成喜欢的未来。</p></div>
+      <button class="data-button" data-action="open-data"><svg><use href="#i-upload"/></svg>数据管理<span>JSON</span></button>
+      <div class="offline-note"><span></span>本地运行 · 数据留在本机</div>
+    </div>
+  </aside>
+
+  <main id="main-content" class="main-content" tabindex="-1">
+    <section id="view-dashboard" class="view active" data-view="dashboard" aria-labelledby="dashboard-title">
+      <div class="page-heading hero-heading">
+        <div><p class="eyebrow"><span></span> MY QUIET STUDY SPACE</p><h1 id="dashboard-title"><span id="greeting">你好</span>，今天也慢慢来。<span class="heading-flower">✿</span></h1><p>不追赶别人，只认真走好自己的学习小径。</p></div>
+        <button class="primary-button" data-action="quick-start"><svg><use href="#i-pen"/></svg>开始今日学习<svg class="end-icon"><use href="#i-arrow"/></svg></button>
+      </div>
+
+      <div class="stat-grid">
+        <article class="stat-card glass peach"><div class="stat-top"><span class="stat-icon"><svg><use href="#i-fire"/></svg></span><span class="soft-tag">坚持很酷</span></div><p>连续学习</p><div class="stat-value"><strong id="stat-streak">0</strong><span>天</span></div><small id="streak-caption">今天，从一道题开始</small></article>
+        <article class="stat-card glass mint"><div class="stat-top"><span class="stat-icon"><svg><use href="#i-chart"/></svg></span><span class="soft-tag">稳步成长</span></div><p>知识掌握度</p><div class="stat-value"><strong id="stat-mastery">0</strong><span>%</span></div><div class="tiny-progress"><i id="mastery-bar"></i></div></article>
+        <article class="stat-card glass lilac"><div class="stat-top"><span class="stat-icon"><svg><use href="#i-target"/></svg></span><span class="soft-tag">今日目标</span></div><p>今日答题</p><div class="stat-value"><strong id="stat-today">0</strong><span id="stat-goal">/ 20 题</span></div><div class="tiny-progress"><i id="goal-bar"></i></div></article>
+        <article class="stat-card glass blue"><div class="stat-top"><span class="stat-icon"><svg><use href="#i-book"/></svg></span><span class="soft-tag">知识行囊</span></div><p>题库统计</p><div class="stat-value"><strong id="stat-questions">0</strong><span>道题</span></div><small id="stat-library">0 个学科 · 0 个知识点</small></article>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="panel glass subject-panel" aria-labelledby="subjects-title">
+          <div class="panel-heading"><div><span class="section-kicker">EXPLORE</span><h2 id="subjects-title">我的知识地图</h2></div><span id="subject-count" class="count-label">0 个学科</span></div>
+          <div id="dashboard-subjects" class="subject-grid"></div>
+        </section>
+        <section class="panel glass recent-panel" aria-labelledby="recent-title">
+          <div class="panel-heading"><div><span class="section-kicker">FOOTSTEPS</span><h2 id="recent-title">最近学习</h2></div><svg class="heading-icon"><use href="#i-clock"/></svg></div>
+          <div id="recent-list" class="recent-list"></div>
+        </section>
+      </div>
+      <div class="daily-note glass"><span>☁</span><p>学习不是填满时间，而是点亮一个个小想法。</p><button data-nav="learn" class="text-button">去翻翻知识卡片 <svg><use href="#i-arrow"/></svg></button></div>
+    </section>
+
+    <section id="view-learn" class="view" data-view="learn" aria-labelledby="learn-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow"><span></span> KNOWLEDGE CARDS</p><h1 id="learn-title">知识点学习</h1><p>把复杂的知识，拆成一张张轻盈的小卡片。</p></div><div class="heading-actions"><div class="segmented" role="group" aria-label="卡片语言"><button data-language="zh" class="active">中文</button><button data-language="both">中英对照</button></div></div></div>
+      <div id="learn-content">
+        <div class="filter-bar glass"><label class="select-field"><span>学科</span><select id="learn-subject" aria-label="学习学科"></select></label><div id="chapter-chips" class="chapter-chips" role="group" aria-label="章节筛选"></div><span id="learn-position" class="position-label">0 / 0</span></div>
+        <div class="flashcard-layout">
+          <aside class="chapter-summary glass"><span class="section-kicker">CHAPTER</span><div id="learn-chapter-info"></div><div class="chapter-progress"><div><span>本章自评</span><b id="chapter-known">0%</b></div><div class="tiny-progress"><i id="chapter-progress-bar"></i></div></div><p class="keyboard-hint"><kbd>←</kbd><kbd>→</kbd> 切换卡片 · <kbd>Space</kbd> 翻面</p></aside>
+          <div class="flashcard-stage">
+            <button id="flashcard" class="flashcard" aria-label="翻转知识卡片" aria-pressed="false">
+              <span class="flashcard-inner">
+                <span class="flashcard-face flashcard-front"><span class="card-topline"><span id="card-category" class="soft-tag">知识点</span><span class="flip-hint">点击翻面 ↻</span></span><span id="card-title" class="card-title">—</span><span id="card-title-en" class="card-title-en"></span><span id="card-formula" class="formula"></span><span class="card-bottom">先回想一下，再翻开答案 <svg><use href="#i-refresh"/></svg></span></span>
+                <span class="flashcard-face flashcard-back"><span class="card-topline"><span class="soft-tag">理解与易错点</span><span class="flip-hint">返回正面 ↻</span></span><span class="back-scroll"><strong id="card-back-title"></strong><span id="card-explanation"></span><span id="card-explanation-en" class="english-copy"></span><span id="card-mistake" class="mistake-box"></span></span></span>
+              </span>
+            </button>
+            <div class="self-assess" aria-label="掌握程度自评"><span>这张卡片，你觉得？</span><div><button data-assess="known" class="assess-known"><span>●</span> 会了</button><button data-assess="fuzzy" class="assess-fuzzy"><span>●</span> 有点模糊</button><button data-assess="unknown" class="assess-unknown"><span>●</span> 还不会</button></div></div>
+            <div class="card-navigation"><button id="card-prev" class="secondary-button"><svg><use href="#i-left"/></svg>上一张</button><span id="card-dots" class="card-dots"></span><button id="card-next" class="secondary-button">下一张<svg><use href="#i-chevron"/></svg></button></div>
+          </div>
+        </div>
+      </div>
+      <div id="learn-empty" class="empty-state glass" hidden></div>
+    </section>
+
+    <section id="view-practice" class="view" data-view="practice" aria-labelledby="practice-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow"><span></span> PRACTICE MAKES PROGRESS</p><h1 id="practice-title">专注刷题</h1><p>认真思考每一次选择，也温柔对待每一次错误。</p></div><button class="secondary-button" data-action="reset-practice"><svg><use href="#i-refresh"/></svg>换一批题</button></div>
+      <div id="practice-content">
+        <div class="practice-filter glass"><label class="select-field"><span>学科</span><select id="practice-subject"></select></label><label class="select-field"><span>章节</span><select id="practice-chapter"></select></label><label class="select-field"><span>题型</span><select id="practice-type"><option value="all">全部题型</option><option value="single">单选题</option><option value="multiple">多选题</option><option value="boolean">判断题</option><option value="numeric">数值填空</option></select></label><div class="practice-counter"><span>本轮进度</span><strong id="practice-progress">0 / 0</strong></div></div>
+        <div id="question-card" class="question-card glass"></div>
+      </div>
+      <div id="practice-empty" class="empty-state glass" hidden></div>
+    </section>
+
+    <section id="view-review" class="view" data-view="review" aria-labelledby="review-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow"><span></span> REVIEW & REMEMBER</p><h1 id="review-title">错题与收藏</h1><p>错误不是污点，是下一次想起它的路标。</p></div></div>
+      <div class="review-tabs" role="tablist" aria-label="复习列表"><button id="wrong-tab" role="tab" aria-selected="true" aria-controls="review-list" data-review-tab="wrong" class="active">错题本 <span id="wrong-count">0</span></button><button id="favorite-tab" role="tab" aria-selected="false" aria-controls="review-list" data-review-tab="favorite">我的收藏 <span id="favorite-count">0</span></button></div>
+      <div id="review-list" class="review-list" role="tabpanel" aria-labelledby="wrong-tab"></div>
+    </section>
+
+    <section id="view-materials" class="view" data-view="materials" aria-labelledby="materials-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow"><span></span> OFFLINE REVIEW LIBRARY</p><h1 id="materials-title">复习资料</h1><p>完整讲义、清晰公式与本机 PDF，陪你按自己的节奏准备期末。</p></div><span class="materials-local-badge"><span></span>全文离线可读</span></div>
+      <div id="materials-subject-filters" class="materials-subject-filters" role="group" aria-label="按学科筛选复习资料">
+        <button type="button" class="active" data-materials-subject="all" aria-pressed="true">全部资料</button>
+        <button type="button" data-materials-subject="physics-final" aria-pressed="false">大学物理</button>
+        <button type="button" data-materials-subject="probability-final" aria-pressed="false">概率论</button>
+      </div>
+      <div id="materials-doc-cards" class="materials-doc-cards" aria-label="六份复习资料"></div>
+      <div id="materials-workspace" class="materials-workspace glass">
+        <div id="materials-tabs" class="materials-tabs" role="tablist" aria-label="切换复习资料"></div>
+        <div class="materials-toolbar">
+          <button id="materials-toc-open" class="secondary-button materials-toc-open" aria-expanded="false" aria-controls="materials-toc"><svg><use href="#i-list"/></svg>目录</button>
+          <div class="materials-search-box">
+            <svg aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="materials-search-input" type="search" placeholder="搜索当前资料…" aria-label="搜索当前复习资料" autocomplete="off" spellcheck="false">
+            <button id="materials-search-clear" class="icon-button" aria-label="清空资料搜索" hidden><svg><use href="#i-close"/></svg></button>
+          </div>
+          <div id="materials-search-controls" class="materials-search-controls" hidden>
+            <output id="materials-search-status" aria-live="polite">0 处</output>
+            <button id="materials-search-prev" class="icon-button" aria-label="上一个搜索结果"><svg><use href="#i-left"/></svg></button>
+            <button id="materials-search-next" class="icon-button" aria-label="下一个搜索结果"><svg><use href="#i-chevron"/></svg></button>
+          </div>
+          <div class="materials-pdf-actions">
+            <button id="materials-pdf-preview" class="secondary-button materials-pdf-preview-button"><svg><use href="#i-file-text"/></svg>预览 PDF</button>
+            <a id="materials-pdf-download" class="primary-button" href="assets/docs/knowledge-checklist.pdf" download><svg><use href="#i-download"/></svg>下载 PDF</a>
+          </div>
+        </div>
+        <div class="materials-content-layout">
+          <aside id="materials-toc" class="materials-toc" aria-label="当前资料章节目录">
+            <div class="materials-toc-heading"><div><span class="section-kicker">CONTENTS</span><strong>章节目录</strong></div><span id="materials-heading-count">0 节</span><button id="materials-toc-close" class="icon-button" aria-label="关闭章节目录"><svg><use href="#i-close"/></svg></button></div>
+            <nav id="materials-toc-list" class="materials-toc-list" aria-label="资料标题"></nav>
+          </aside>
+          <article id="materials-article" class="materials-article" aria-labelledby="materials-document-title" tabindex="-1">
+            <header class="materials-document-header"><span id="materials-document-kicker" class="section-kicker">REVIEW DOCUMENT</span><h2 id="materials-document-title">复习资料</h2><p id="materials-document-description"></p><div id="materials-document-meta" class="materials-document-meta"></div></header>
+            <div id="materials-document-content" class="document-content"></div>
+          </article>
+        </div>
+      </div>
+      <div id="materials-load-error" class="empty-state glass" role="alert" hidden></div>
+    </section>
+
+    <section id="view-settings" class="view" data-view="settings" aria-labelledby="settings-title" hidden>
+      <div class="page-heading"><div><p class="eyebrow"><span></span> MAKE IT YOURS</p><h1 id="settings-title">个性化设置</h1><p>布置一个让你愿意停留的学习角落。</p></div></div>
+      <div class="settings-grid">
+        <section class="panel glass settings-panel"><div class="panel-heading"><div><span class="section-kicker">PREFERENCES</span><h2>学习偏好</h2></div><svg class="heading-icon"><use href="#i-settings"/></svg></div>
+          <div class="setting-row"><div><strong>界面主题</strong><p>选择更舒适的阅读氛围</p></div><div id="theme-options" class="theme-options" role="group" aria-label="界面主题"><button data-theme="light" class="theme-light active" aria-label="清新浅色"><i></i>清新</button><button data-theme="dark" class="theme-dark" aria-label="静谧深色"><i></i>静谧</button></div></div>
+          <div class="setting-row"><div><strong>每日答题目标</strong><p>建议 10–50 题，量力而行</p></div><label class="number-field"><input id="daily-goal" type="number" min="1" max="200" step="1" value="20" aria-label="每日答题目标"><span>题 / 天</span></label></div>
+          <div class="setting-row"><div><strong>知识卡片中英对照</strong><p>解析始终保留中英文，便于复习</p></div><button id="language-toggle" class="switch" role="switch" aria-checked="false" aria-label="知识卡片中英对照"><span></span></button></div>
+          <div class="setting-row"><div><strong>减少动态效果</strong><p>关闭翻面与装饰动画</p></div><button id="motion-toggle" class="switch" role="switch" aria-checked="false" aria-label="减少动态效果"><span></span></button></div>
+          <div class="setting-row"><div><strong>本地学习记录</strong><p>答题、自评、收藏与设置保存在当前浏览器</p></div><button id="reset-progress" class="danger-text-button">清除记录</button></div>
+        </section>
+        <section class="panel glass settings-panel wallpaper-panel"><div class="panel-heading"><div><span class="section-kicker">ATMOSPHERE</span><h2>壁纸背景</h2></div><svg class="heading-icon"><use href="#i-image"/></svg></div>
+          <div class="wallpaper-actions"><label class="upload-zone" for="wallpaper-file"><svg><use href="#i-plus"/></svg><strong>导入本地图片或视频</strong><span>JPG / PNG / WebP / GIF / MP4 / WebM · 最大 150 MB</span><input id="wallpaper-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" hidden></label><button id="restore-wallpaper" class="secondary-button"><svg><use href="#i-refresh"/></svg>恢复默认</button></div>
+          <form id="wallpaper-url-form" class="url-form"><label for="wallpaper-url">网络图片 / 视频 URL</label><div><input id="wallpaper-url" type="url" placeholder="https://example.com/background.jpg" autocomplete="off"><select id="wallpaper-url-type" aria-label="URL 资源类型"><option value="image">图片</option><option value="video">视频</option></select><button class="secondary-button" type="submit">应用</button></div><small>需联网加载；部分网站会禁止外部引用，导入本地文件更稳定。</small></form>
+          <div class="range-settings"><label><span>背景不透明度 <output id="wallpaper-opacity-value">65%</output></span><input id="wallpaper-opacity" type="range" min="10" max="100" value="65"></label><label><span>背景模糊 <output id="wallpaper-blur-value">0 px</output></span><input id="wallpaper-blur" type="range" min="0" max="24" value="0"></label><label><span>浅色遮罩 <output id="wallpaper-overlay-value">35%</output></span><input id="wallpaper-overlay" type="range" min="0" max="90" value="35"></label></div>
+          <details class="we-guide"><summary>在 Wallpaper Engine 中使用</summary><div><p>本目录包含 <code>project.json</code>，可在 Wallpaper Engine 编辑器中选择「创建壁纸 → 网页 → 选择 index.html」，或直接打开现有项目。</p><ol><li>Wallpaper Engine 的 Scene / 视频等动态场景不能被浏览器直接读取，请先导出为 MP4、WebM 或图片，再在上方导入。</li><li>作为 Web 壁纸时，可在 Wallpaper Engine 属性面板设置网络图片、视频、透明度、模糊与主题色；页面已提供 <code>wallpaperPropertyListener</code>。</li><li>浏览器 localStorage / IndexedDB 与 Wallpaper Engine 的存储环境可能相互独立；大型视频建议使用 Wallpaper Engine 文件属性，不要依赖网络 URL 长期有效。</li></ol></div></details>
+        </section>
+      </div>
+      <section class="panel glass data-summary"><div><span class="section-kicker">YOUR DATA</span><h2>学习数据由你保管</h2><p>无需账号，无外部请求。可导出学科 JSON 备份，也可以随时导入新的知识库。</p></div><div><button class="secondary-button" data-action="export-data"><svg><use href="#i-download"/></svg>导出学科</button><button class="primary-button" data-action="open-data"><svg><use href="#i-upload"/></svg>管理数据</button></div></section>
+    </section>
+    <footer class="footer"><span>巷陌无猫了的学习知识库</span><span>慢慢积累，悄悄发光 ✦</span></footer>
+  </main>
+
+  <dialog id="data-dialog" class="modal" aria-labelledby="data-dialog-title">
+    <div class="modal-header"><div><span class="section-kicker">LOCAL DATA</span><h2 id="data-dialog-title">学科数据管理</h2></div><button class="icon-button" data-close-dialog aria-label="关闭数据管理"><svg><use href="#i-close"/></svg></button></div>
+    <div class="modal-body"><div class="modal-note"><svg><use href="#i-info"/></svg><p>导入格式为 <code>{ "subjects": [...] }</code>。同学科 ID 会更新，新 ID 会追加；内置数据本身不会被改写。</p></div>
+      <div class="data-actions-row"><label class="secondary-button file-button" for="json-file"><svg><use href="#i-upload"/></svg>选择 JSON 文件</label><input id="json-file" type="file" accept="application/json,.json" hidden><button id="export-data" class="secondary-button"><svg><use href="#i-download"/></svg>导出全部学科</button></div>
+      <label class="textarea-label" for="json-input">或粘贴 JSON 内容</label><textarea id="json-input" rows="10" spellcheck="false" placeholder='{"subjects":[{"id":"my-subject","name":"我的学科", ...}]}'></textarea><div id="import-feedback" class="import-feedback" role="status" hidden></div><div class="modal-footer"><span id="data-summary">当前 0 个学科</span><button id="import-json" class="primary-button">校验并导入</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="modal confirm-modal" aria-labelledby="confirm-title"><div class="modal-body"><span class="confirm-icon">?</span><h2 id="confirm-title">请确认</h2><p id="confirm-message"></p><div class="confirm-actions"><button id="confirm-cancel" class="secondary-button">取消</button><button id="confirm-ok" class="danger-button">确认</button></div></div></dialog>
+  <div id="materials-toc-scrim" class="materials-toc-scrim" hidden></div>
+  <dialog id="materials-pdf-dialog" class="modal materials-pdf-modal" aria-labelledby="materials-pdf-title">
+    <div class="modal-header"><div><span class="section-kicker">LOCAL PDF</span><h2 id="materials-pdf-title">PDF 预览</h2></div><button id="materials-pdf-close" class="icon-button" aria-label="关闭 PDF 预览"><svg><use href="#i-close"/></svg></button></div>
+    <div class="materials-pdf-frame-wrap"><iframe id="materials-pdf-frame" title="复习资料 PDF 预览" loading="lazy"></iframe></div>
+    <div class="materials-pdf-fallback"><span>无法内嵌预览？可使用新页或下载阅读。</span><div><a id="materials-pdf-new" class="secondary-button" href="assets/docs/knowledge-checklist.pdf" target="_blank" rel="noopener">新页打开</a><a id="materials-pdf-dialog-download" class="primary-button" href="assets/docs/knowledge-checklist.pdf" download><svg><use href="#i-download"/></svg>下载 PDF</a></div></div>
+  </dialog>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data/physics.js"></script>
+  <script src="data/probability.js"></script>
+  <script src="data/documents.js"></script>
+  <script src="storage.js"></script>
+  <script>
+    window.MathJax = {
+      loader: { paths: { mathjax: 'vendor/mathjax/' } },
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true },
+      svg: { fontCache: 'global' },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+      startup: { typeset: false }
+    };
+  </script>
+  <script src="vendor/mathjax/tex-svg.js"></script>
+  <script src="review-materials.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

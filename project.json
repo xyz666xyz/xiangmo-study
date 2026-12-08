@@ -1,0 +1,46 @@
+{
+  "title": "巷陌无猫了的学习知识库",
+  "type": "web",
+  "file": "index.html",
+  "visibility": "private",
+  "general": {
+    "properties": {
+      "backgroundimage": {
+        "type": "file",
+        "value": "",
+        "text": "背景图片（选择后会替换视频背景）"
+      },
+      "backgroundvideo": {
+        "type": "file",
+        "value": "",
+        "text": "背景视频 MP4 / WebM"
+      },
+      "backgroundopacity": {
+        "type": "slider",
+        "value": 65,
+        "min": 10,
+        "max": 100,
+        "text": "背景不透明度"
+      },
+      "backgroundblur": {
+        "type": "slider",
+        "value": 0,
+        "min": 0,
+        "max": 24,
+        "text": "背景模糊（px）"
+      },
+      "backgroundoverlay": {
+        "type": "slider",
+        "value": 35,
+        "min": 0,
+        "max": 90,
+        "text": "阅读遮罩"
+      },
+      "schemecolor": {
+        "type": "color",
+        "value": "0.435 0.682 0.580",
+        "text": "薄荷主题色"
+      }
+    }
+  }
+}
